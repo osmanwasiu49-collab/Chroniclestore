@@ -20,6 +20,7 @@ jobs:
           echo "PROJECT=chronicle-$id" >> "$GITHUB_ENV"
           url="https://chronicle-$id.pages.dev/catalog.json"
           cd app-src
+          echo 'org.gradle.jvmargs=-Xmx3g' >> gradle.properties
           sed -i "s#https://example.com/catalog.json#$url#; s#applicationId = \"com.chronicle.store\"#applicationId = \"io.u$id.chronicle\"#" app/build.gradle.kts
           echo "$KEY" | base64 -d > "$RUNNER_TEMP/key.p12"
           gradle assembleRelease \
